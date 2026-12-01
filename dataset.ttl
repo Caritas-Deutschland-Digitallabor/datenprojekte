@@ -35,8 +35,8 @@
     dct:rights <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#rights> ;
     dct:title "CSV (Semikolon-getrennt)"@de,
         "CSV (semicolon-separated)"@en ;
-    dcat:accessURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/7343de384eb041e7185fe2de1331cdec1aa63bda/data.csv> ;
-    dcat:downloadURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/7343de384eb041e7185fe2de1331cdec1aa63bda/data.csv> ;
+    dcat:accessURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/fe4299f2666784ddcefd73e46e2f4be1dabf0fb5/data.csv> ;
+    dcat:downloadURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/fe4299f2666784ddcefd73e46e2f4be1dabf0fb5/data.csv> ;
     dcat:mediaType <http://www.iana.org/assignments/media-types/text/csv> .
 
 <https://creativecommons.org/licenses/by/4.0/> a dct:LicenseDocument ;
