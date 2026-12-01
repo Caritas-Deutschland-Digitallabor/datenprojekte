@@ -29,6 +29,10 @@ LICENSE = URIRef("https://creativecommons.org/licenses/by/4.0/")
 LICENSE_LABEL = "CC BY 4.0"
 CSV_TYPE = URIRef("http://www.iana.org/assignments/media-types/text/csv")
 LANG = Namespace("http://publications.europa.eu/resource/authority/language/")
+DCATAP = Namespace("http://data.europa.eu/r5r/")
+ADMS = Namespace("http://www.w3.org/ns/adms#")
+EXPERIMENTAL = URIRef("http://publications.europa.eu/resource/authority/planned-availability/EXPERIMENTAL")
+DEVELOP = URIRef("http://publications.europa.eu/resource/authority/distribution-status/DEVELOP")
 
 TITLE = {
     "de": "Datenprojekte-Sammlung",
@@ -72,6 +76,8 @@ def build_graph(sha: str, modified: str) -> Graph:
     g.bind("dcat", DCAT)
     g.bind("dct", DCTERMS)
     g.bind("foaf", FOAF)
+    g.bind("dcatap", DCATAP)
+    g.bind("adms", ADMS)
 
     dataset = URIRef(f"{DCAT_URL}#dataset")
     csv_dist = URIRef(f"{DCAT_URL}#distribution-csv")
@@ -92,6 +98,7 @@ def build_graph(sha: str, modified: str) -> Graph:
     for text, lang in KEYWORDS:
         g.add((dataset, DCAT.keyword, Literal(text, lang=lang)))
     g.add((dataset, DCAT.landingPage, URIRef(LANDING_PAGE)))
+    g.add((dataset, DCATAP.availability, EXPERIMENTAL))
     g.add((dataset, DCAT.distribution, csv_dist))
 
     g.add((csv_dist, RDF.type, DCAT.Distribution))
@@ -103,6 +110,8 @@ def build_graph(sha: str, modified: str) -> Graph:
     g.add((csv_dist, DCTERMS.license, LICENSE))
     g.add((csv_dist, DCTERMS.rights, rights))
     g.add((csv_dist, DCTERMS.modified, modified_lit))
+    g.add((csv_dist, DCATAP.availability, EXPERIMENTAL))
+    g.add((csv_dist, ADMS.status, DEVELOP))
 
     # Supporting resources, typed with DCAT-AP classes only.
     g.add((PUBLISHER, RDF.type, FOAF.Agent))
