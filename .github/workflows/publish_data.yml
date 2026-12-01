@@ -4,6 +4,10 @@ name: Publish Data
 # corrected project files land on main. The monthly scraper only produces the
 # vault; humans correct the .md files in the data-update PR before merge, so
 # publishing must run here on main - not inside monthly_pipeline.py.
+#
+# main is protected by a ruleset that requires pull requests. The workflow
+# pushes with the PUBLISH_DEPLOY_KEY deploy key, which is the ruleset's only
+# bypass actor. (GITHUB_TOKEN can't be added as a bypass actor.)
 
 on:
   push:
@@ -11,10 +15,16 @@ on:
     paths:
       - 'Vault/Projekt/**'
       - 'misc/publish_data.py'
+      - '.github/workflows/publish_data.yml'
   workflow_dispatch: # Adds a "Run workflow" button for manual regeneration
 
 permissions:
-  contents: write
+  contents: read
+
+# Queue runs so two merges in a row don't race on the push.
+concurrency:
+  group: publish-data
+  cancel-in-progress: false
 
 jobs:
   publish-data:
@@ -22,11 +32,14 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
+          ssh-key: ${{ secrets.PUBLISH_DEPLOY_KEY }}
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.10.13'
+          python-version: '3.10'
 
       - name: Install dependencies
         run: |
@@ -45,5 +58,5 @@ jobs:
             echo "data.csv unchanged. Nothing to commit."
           else
             git commit -m "Update data.csv from corrected vault"
-            git push origin main
+            git push origin HEAD:main
           fi
