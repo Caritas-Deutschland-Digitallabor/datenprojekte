@@ -3,16 +3,18 @@
 @prefix dcatap: <http://data.europa.eu/r5r/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#dataset> a dcat:Dataset ;
     dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/EXPERIMENTAL> ;
+    dct:creator <http://www.wikidata.org/entity/Q29508174> ;
     dct:description "Durchsuchbare Übersicht über verschiedene Arten und Einsatzbereiche von gemeinwohlorientierten Datenprojekten, zusammengetragen aus verschiedenen Quellen und eigenen Recherchen."@de,
         "Searchable overview of different types and fields of application of public-interest data projects, compiled from various sources and our own research."@en ;
     dct:language <http://publications.europa.eu/resource/authority/language/DEU> ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:modified "2026-12-01"^^xsd:date ;
-    dct:publisher <http://www.wikidata.org/entity/Q29508174> ;
+    dct:publisher <https://civic-data.de/#organization> ;
     dct:rights <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#rights> ;
     dct:title "Datenprojekte-Sammlung"@de,
         "Collection of data projects"@en ;
@@ -32,6 +34,10 @@
 <http://www.wikidata.org/entity/Q29508174> a foaf:Agent ;
     foaf:name "Deutscher Caritasverband e.V."@de .
 
+<https://civic-data.de/#organization> a foaf:Agent ;
+    owl:sameAs <http://www.wikidata.org/entity/Q136186131> ;
+    foaf:name "Civic Data Lab"@de .
+
 <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#distribution-csv> a dcat:Distribution ;
     dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/EXPERIMENTAL> ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
@@ -40,8 +46,8 @@
     dct:title "CSV (Semikolon-getrennt)"@de,
         "CSV (semicolon-separated)"@en ;
     adms:status <http://publications.europa.eu/resource/authority/distribution-status/DEVELOP> ;
-    dcat:accessURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/b6b0f057c71a6dccaf14493aa89e79e40eb2dc8f/data.csv> ;
-    dcat:downloadURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/b6b0f057c71a6dccaf14493aa89e79e40eb2dc8f/data.csv> ;
+    dcat:accessURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/a170a56e11130886876c272f339131fd4eed63ae/data.csv> ;
+    dcat:downloadURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/a170a56e11130886876c272f339131fd4eed63ae/data.csv> ;
     dcat:mediaType <http://www.iana.org/assignments/media-types/text/csv> .
 
 <https://creativecommons.org/licenses/by/4.0/> a dct:LicenseDocument ;
