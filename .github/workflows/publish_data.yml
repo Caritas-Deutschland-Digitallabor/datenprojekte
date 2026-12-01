@@ -1,27 +1,42 @@
 name: Publish Data
 
-# Regenerates data.csv from the (manually corrected) Obsidian vault whenever
-# corrected project files land on main. The monthly scraper only produces the
-# vault; humans correct the .md files in the data-update PR before merge, so
-# publishing must run here on main - not inside monthly_pipeline.py.
+# Regenerates data.csv from the (manually corrected) Obsidian vault once a
+# pull request has been reviewed: when a review is approved, the bot commits
+# the regenerated data.csv to that PR's branch. Merging the PR then lands the
+# reviewed vault edits and data.csv together.
+#
+# main is protected by a ruleset that requires pull requests, so the bot can't
+# push there directly - doing it inside the reviewed PR avoids a second
+# "publish" PR. Commits pushed with GITHUB_TOKEN don't trigger new workflow
+# runs, so this can't loop. If further corrections are pushed after approval,
+# approve again to refresh data.csv.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'Vault/Projekt/**'
-      - 'misc/publish_data.py'
-  workflow_dispatch: # Adds a "Run workflow" button for manual regeneration
+  pull_request_review:
+    types: [submitted]
+  workflow_dispatch: # Run on a branch (not main) to regenerate data.csv there
 
 permissions:
   contents: write
 
+concurrency:
+  group: publish-data-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
 jobs:
   publish-data:
     runs-on: ubuntu-latest
+    # Only approved reviews on PRs into main; can't push to fork branches.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.review.state == 'approved' &&
+       github.event.pull_request.base.ref == 'main' &&
+       github.event.pull_request.head.repo.full_name == github.repository)
     steps:
-      - name: Checkout repository
+      - name: Checkout PR branch
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -36,7 +51,7 @@ jobs:
       - name: Generate data.csv from vault
         run: python misc/publish_data.py
 
-      - name: Commit data.csv if changed
+      - name: Commit data.csv to branch if changed
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
@@ -45,5 +60,5 @@ jobs:
             echo "data.csv unchanged. Nothing to commit."
           else
             git commit -m "Update data.csv from corrected vault"
-            git push origin main
+            git push
           fi
