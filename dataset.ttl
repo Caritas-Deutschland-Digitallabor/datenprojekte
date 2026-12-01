@@ -1,0 +1,48 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#dataset> a dcat:Dataset ;
+    dct:description "Durchsuchbare Übersicht über verschiedene Arten und Einsatzbereiche von gemeinwohlorientierten Datenprojekten, zusammengetragen aus verschiedenen Quellen und eigenen Recherchen."@de,
+        "Searchable overview of different types and fields of application of public-interest data projects, compiled from various sources and our own research."@en ;
+    dct:language <http://publications.europa.eu/resource/authority/language/DEU> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:modified "2026-12-01"^^xsd:date ;
+    dct:publisher <http://www.wikidata.org/entity/Q29508174> ;
+    dct:rights <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#rights> ;
+    dct:title "Datenprojekte-Sammlung"@de,
+        "Collection of data projects"@en ;
+    dcat:distribution <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#distribution-csv> ;
+    dcat:keyword "Datenprojekte"@de,
+        "Gemeinwohl"@de,
+        "Zivilgesellschaft"@de,
+        "civil society"@en,
+        "data projects"@en,
+        "public interest"@en ;
+    dcat:landingPage <https://civic-data.de/machen/projektsammlung/> .
+
+<http://publications.europa.eu/resource/authority/language/DEU> a dct:LinguisticSystem .
+
+<http://www.iana.org/assignments/media-types/text/csv> a dct:MediaType .
+
+<http://www.wikidata.org/entity/Q29508174> a foaf:Agent ;
+    foaf:name "Deutscher Caritasverband e.V."@de .
+
+<https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#distribution-csv> a dcat:Distribution ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:modified "2026-12-01"^^xsd:date ;
+    dct:rights <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#rights> ;
+    dct:title "CSV (Semikolon-getrennt)"@de,
+        "CSV (semicolon-separated)"@en ;
+    dcat:accessURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/7343de384eb041e7185fe2de1331cdec1aa63bda/data.csv> ;
+    dcat:downloadURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/7343de384eb041e7185fe2de1331cdec1aa63bda/data.csv> ;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/text/csv> .
+
+<https://creativecommons.org/licenses/by/4.0/> a dct:LicenseDocument ;
+    dct:title "CC BY 4.0" .
+
+<https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#rights> a dct:RightsStatement ;
+    dct:description "Die Zusammenstellung steht unter CC BY 4.0. Einzelne Projekte stehen aufgrund der Anforderungen ihrer Quelle unter CC BY-NC-ND 4.0; die Lizenz jedes Projekts steht in der Spalte 'lizenz'."@de,
+        "The collection is licensed under CC BY 4.0. Some projects are licensed under CC BY-NC-ND 4.0 as required by their source; each project's license is given in the 'lizenz' column."@en .
+
