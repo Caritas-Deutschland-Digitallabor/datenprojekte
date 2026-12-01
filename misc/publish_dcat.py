@@ -16,14 +16,20 @@ for. Pass the SHA and date of the commit that last changed data.csv:
 import argparse
 
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCAT, DCTERMS, FOAF, RDF, XSD
+from rdflib.namespace import DCAT, DCTERMS, FOAF, OWL, RDF, XSD
 
 REPO_RAW = "https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte"
 DCAT_URL = f"{REPO_RAW}/main/dataset.ttl"  # where catshop fetches this document
 LANDING_PAGE = "https://civic-data.de/machen/projektsammlung/"
 
-PUBLISHER = URIRef("http://www.wikidata.org/entity/Q29508174")  # Deutscher Caritasverband
-PUBLISHER_NAME = "Deutscher Caritasverband e.V."
+# Published by the Civic Data Lab, under the IRI its other datasets use, so
+# catalogues merging them (cat.cdl.correlaid.org) see one agent.
+PUBLISHER = URIRef("https://civic-data.de/#organization")
+PUBLISHER_NAME = "Civic Data Lab"
+PUBLISHER_SAME_AS = URIRef("http://www.wikidata.org/entity/Q136186131")
+# Compiled by the Caritas Digitallabor.
+CREATOR = URIRef("http://www.wikidata.org/entity/Q29508174")  # Deutscher Caritasverband
+CREATOR_NAME = "Deutscher Caritasverband e.V."
 
 LICENSE = URIRef("https://creativecommons.org/licenses/by/4.0/")
 LICENSE_LABEL = "CC BY 4.0"
@@ -91,6 +97,7 @@ def build_graph(sha: str, modified: str) -> Graph:
     for lang, text in DESCRIPTION.items():
         g.add((dataset, DCTERMS.description, Literal(text, lang=lang)))
     g.add((dataset, DCTERMS.publisher, PUBLISHER))
+    g.add((dataset, DCTERMS.creator, CREATOR))
     g.add((dataset, DCTERMS.license, LICENSE))
     g.add((dataset, DCTERMS.rights, rights))
     g.add((dataset, DCTERMS.modified, modified_lit))
@@ -116,6 +123,9 @@ def build_graph(sha: str, modified: str) -> Graph:
     # Supporting resources, typed with DCAT-AP classes only.
     g.add((PUBLISHER, RDF.type, FOAF.Agent))
     g.add((PUBLISHER, FOAF.name, Literal(PUBLISHER_NAME, lang="de")))
+    g.add((PUBLISHER, OWL.sameAs, PUBLISHER_SAME_AS))
+    g.add((CREATOR, RDF.type, FOAF.Agent))
+    g.add((CREATOR, FOAF.name, Literal(CREATOR_NAME, lang="de")))
     g.add((LICENSE, RDF.type, DCTERMS.LicenseDocument))
     g.add((LICENSE, DCTERMS.title, Literal(LICENSE_LABEL)))
     g.add((rights, RDF.type, DCTERMS.RightsStatement))
