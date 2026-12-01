@@ -1,83 +1,55 @@
 name: Publish Data
 
-# Regenerates data.csv from the (manually corrected) Obsidian vault once a
-# pull request has been reviewed: when a review is approved, the bot commits
-# the regenerated data.csv to that PR's branch. Merging the PR then lands the
-# reviewed vault edits and data.csv together.
+# Regenerates data.csv from the (manually corrected) Obsidian vault whenever
+# corrected project files land on main. The monthly scraper only produces the
+# vault; humans correct the .md files in the data-update PR before merge, so
+# publishing must run here on main - not inside monthly_pipeline.py.
 #
-# Corrections pushed after approval refresh data.csv too (push events on a PR
-# that already has an approval). Unapproved PRs are left alone.
-#
-# main is protected by a ruleset that requires pull requests, so the bot can't
-# push there directly - doing it inside the reviewed PR avoids a second
-# "publish" PR. Commits pushed with GITHUB_TOKEN don't trigger new workflow
-# runs, so this can't loop.
+# main is protected by a ruleset that requires pull requests. The workflow
+# pushes with the PUBLISH_DEPLOY_KEY deploy key, which is the ruleset's only
+# bypass actor. (GITHUB_TOKEN can't be added as a bypass actor.)
 
 on:
-  pull_request_review:
-    types: [submitted]
-  pull_request:
-    types: [synchronize]
+  push:
     branches: [main]
-  workflow_dispatch: # Run on a branch (not main) to regenerate data.csv there
+    paths:
+      - 'Vault/Projekt/**'
+      - 'misc/publish_data.py'
+      - '.github/workflows/publish_data.yml'
+  workflow_dispatch: # Adds a "Run workflow" button for manual regeneration
 
 permissions:
-  contents: write
-  pull-requests: read
+  contents: read
 
+# Queue runs so two merges in a row don't race on the push.
 concurrency:
-  group: publish-data-${{ github.head_ref || github.ref_name }}
-  cancel-in-progress: true
+  group: publish-data
+  cancel-in-progress: false
 
 jobs:
   publish-data:
     runs-on: ubuntu-latest
-    # PRs into main from this repo only (can't push to fork branches).
-    # Reviews must be approvals; pushes are checked for an approval below.
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.pull_request.base.ref == 'main' &&
-       github.event.pull_request.head.repo.full_name == github.repository &&
-       (github.event_name == 'pull_request' || github.event.review.state == 'approved'))
     steps:
-      - name: Check PR has an approval
-        id: approval
-        if: github.event_name == 'pull_request'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR: ${{ github.event.pull_request.number }}
-        run: |
-          # Latest review state per reviewer; approved if any is APPROVED.
-          approved=$(gh api --paginate "repos/${{ github.repository }}/pulls/$PR/reviews" \
-            --jq '.[] | select(.state != "COMMENTED") | [.user.login, .state] | @tsv' \
-            | awk -F'\t' '{s[$1]=$2} END {for (u in s) if (s[u]=="APPROVED") {print "true"; exit}}')
-          echo "approved=${approved:-false}" >> "$GITHUB_OUTPUT"
-          [ "$approved" = "true" ] || echo "PR #$PR not approved yet. Skipping."
-
-      - name: Checkout PR branch
-        if: steps.approval.outputs.approved != 'false'
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.head_ref || github.ref_name }}
+          ref: main
+          ssh-key: ${{ secrets.PUBLISH_DEPLOY_KEY }}
 
       - name: Set up Python
-        if: steps.approval.outputs.approved != 'false'
         uses: actions/setup-python@v5
         with:
           python-version: '3.10'
 
       - name: Install dependencies
-        if: steps.approval.outputs.approved != 'false'
         run: |
           python -m pip install --upgrade pip
           pip install pandas
 
       - name: Generate data.csv from vault
-        if: steps.approval.outputs.approved != 'false'
         run: python misc/publish_data.py
 
-      - name: Commit data.csv to branch if changed
-        if: steps.approval.outputs.approved != 'false'
+      - name: Commit data.csv if changed
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
@@ -86,5 +58,5 @@ jobs:
             echo "data.csv unchanged. Nothing to commit."
           else
             git commit -m "Update data.csv from corrected vault"
-            git push
+            git push origin HEAD:main
           fi
