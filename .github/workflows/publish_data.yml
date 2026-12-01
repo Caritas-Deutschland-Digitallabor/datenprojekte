@@ -5,19 +5,25 @@ name: Publish Data
 # the regenerated data.csv to that PR's branch. Merging the PR then lands the
 # reviewed vault edits and data.csv together.
 #
+# Corrections pushed after approval refresh data.csv too (push events on a PR
+# that already has an approval). Unapproved PRs are left alone.
+#
 # main is protected by a ruleset that requires pull requests, so the bot can't
 # push there directly - doing it inside the reviewed PR avoids a second
 # "publish" PR. Commits pushed with GITHUB_TOKEN don't trigger new workflow
-# runs, so this can't loop. If further corrections are pushed after approval,
-# approve again to refresh data.csv.
+# runs, so this can't loop.
 
 on:
   pull_request_review:
     types: [submitted]
+  pull_request:
+    types: [synchronize]
+    branches: [main]
   workflow_dispatch: # Run on a branch (not main) to regenerate data.csv there
 
 permissions:
   contents: write
+  pull-requests: read
 
 concurrency:
   group: publish-data-${{ github.head_ref || github.ref_name }}
@@ -26,32 +32,52 @@ concurrency:
 jobs:
   publish-data:
     runs-on: ubuntu-latest
-    # Only approved reviews on PRs into main; can't push to fork branches.
+    # PRs into main from this repo only (can't push to fork branches).
+    # Reviews must be approvals; pushes are checked for an approval below.
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event.review.state == 'approved' &&
-       github.event.pull_request.base.ref == 'main' &&
-       github.event.pull_request.head.repo.full_name == github.repository)
+      (github.event.pull_request.base.ref == 'main' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       (github.event_name == 'pull_request' || github.event.review.state == 'approved'))
     steps:
+      - name: Check PR has an approval
+        id: approval
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          # Latest review state per reviewer; approved if any is APPROVED.
+          approved=$(gh api --paginate "repos/${{ github.repository }}/pulls/$PR/reviews" \
+            --jq '.[] | select(.state != "COMMENTED") | [.user.login, .state] | @tsv' \
+            | awk -F'\t' '{s[$1]=$2} END {for (u in s) if (s[u]=="APPROVED") {print "true"; exit}}')
+          echo "approved=${approved:-false}" >> "$GITHUB_OUTPUT"
+          [ "$approved" = "true" ] || echo "PR #$PR not approved yet. Skipping."
+
       - name: Checkout PR branch
+        if: steps.approval.outputs.approved != 'false'
         uses: actions/checkout@v4
         with:
           ref: ${{ github.head_ref || github.ref_name }}
 
       - name: Set up Python
+        if: steps.approval.outputs.approved != 'false'
         uses: actions/setup-python@v5
         with:
           python-version: '3.10'
 
       - name: Install dependencies
+        if: steps.approval.outputs.approved != 'false'
         run: |
           python -m pip install --upgrade pip
           pip install pandas
 
       - name: Generate data.csv from vault
+        if: steps.approval.outputs.approved != 'false'
         run: python misc/publish_data.py
 
       - name: Commit data.csv to branch if changed
+        if: steps.approval.outputs.approved != 'false'
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
