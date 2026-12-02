@@ -4,11 +4,14 @@
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#dataset> a dcat:Dataset ;
     dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/EXPERIMENTAL> ;
+    dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dct:accrualPeriodicity <http://publications.europa.eu/resource/authority/frequency/IRREG> ;
     dct:creator <http://www.wikidata.org/entity/Q29508174> ;
     dct:description "Durchsuchbare Übersicht über verschiedene Arten und Einsatzbereiche von gemeinwohlorientierten Datenprojekten, zusammengetragen aus verschiedenen Quellen und eigenen Recherchen."@de,
         "Searchable overview of different types and fields of application of public-interest data projects, compiled from various sources and our own research."@en ;
@@ -27,18 +30,29 @@
         "civil society"@en,
         "data projects"@en,
         "public interest"@en ;
-    dcat:landingPage <https://civic-data.de/machen/projektsammlung/> .
+    dcat:landingPage <https://civic-data.de/machen/projektsammlung/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/SOCI> .
+
+<http://publications.europa.eu/resource/authority/access-right/PUBLIC> a dct:RightsStatement .
+
+<http://publications.europa.eu/resource/authority/data-theme/SOCI> a skos:Concept ;
+    skos:prefLabel "Bevölkerung und Gesellschaft"@de,
+        "Population and society"@en .
+
+<http://publications.europa.eu/resource/authority/file-type/CSV> a dct:MediaTypeOrExtent .
+
+<http://publications.europa.eu/resource/authority/frequency/IRREG> a dct:Frequency .
 
 <http://publications.europa.eu/resource/authority/language/DEU> a dct:LinguisticSystem .
 
 <http://www.iana.org/assignments/media-types/text/csv> a dct:MediaType .
 
 <http://www.wikidata.org/entity/Q29508174> a foaf:Agent ;
-    foaf:name "Deutscher Caritasverband e.V."@de .
+    foaf:name "Deutscher Caritasverband e.V." .
 
 <https://civic-data.de/#organization> a foaf:Agent ;
     owl:sameAs <http://www.wikidata.org/entity/Q136186131> ;
-    foaf:name "Civic Data Lab"@de .
+    foaf:name "Civic Data Lab" .
 
 <https://civic-data.de/id/contact> a vcard:Kind,
         vcard:Organization ;
@@ -48,14 +62,15 @@
 
 <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#distribution-csv> a dcat:Distribution ;
     dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/EXPERIMENTAL> ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/CSV> ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:modified "2026-12-02"^^xsd:date ;
     dct:rights <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#rights> ;
     dct:title "CSV (Semikolon-getrennt)"@de,
         "CSV (semicolon-separated)"@en ;
     adms:status <http://publications.europa.eu/resource/authority/distribution-status/DEVELOP> ;
-    dcat:accessURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/f3bd46c9d619befc13036c18d08deb8b8204d596/data.csv> ;
-    dcat:downloadURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/f3bd46c9d619befc13036c18d08deb8b8204d596/data.csv> ;
+    dcat:accessURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/a6bc62281596e0efcb6232a45704b85c3ca22b40/data.csv> ;
+    dcat:downloadURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/a6bc62281596e0efcb6232a45704b85c3ca22b40/data.csv> ;
     dcat:mediaType <http://www.iana.org/assignments/media-types/text/csv> .
 
 <https://creativecommons.org/licenses/by/4.0/> a dct:LicenseDocument ;
