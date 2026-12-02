@@ -69,8 +69,8 @@
     dct:title "CSV (Semikolon-getrennt)"@de,
         "CSV (semicolon-separated)"@en ;
     adms:status <http://publications.europa.eu/resource/authority/distribution-status/DEVELOP> ;
-    dcat:accessURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/a6bc62281596e0efcb6232a45704b85c3ca22b40/data.csv> ;
-    dcat:downloadURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/a6bc62281596e0efcb6232a45704b85c3ca22b40/data.csv> ;
+    dcat:accessURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/e96429c4efd4741c66794ce147834fd7b99ddd1c/data.csv> ;
+    dcat:downloadURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/e96429c4efd4741c66794ce147834fd7b99ddd1c/data.csv> ;
     dcat:mediaType <http://www.iana.org/assignments/media-types/text/csv> .
 
 <https://creativecommons.org/licenses/by/4.0/> a dct:LicenseDocument ;
