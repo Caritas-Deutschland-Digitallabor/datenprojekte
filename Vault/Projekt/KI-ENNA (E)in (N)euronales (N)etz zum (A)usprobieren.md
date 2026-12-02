@@ -11,7 +11,7 @@ aliases:
 KI-ENNA ermöglicht Einblicke in die Funktionsweise neuronaler Netzwerke als Grundlage der Künstlichen Intelligenz und läuft auf einem kostengünstigen, vorprogrammierten und individuell erweiterbaren Raspberry Pi Pico oder im Browser. Es handelt sich um ein ehrenamtliches Open Source Projekt für allgemeinbildende Schulen und hat bereits mehrere Auszeichnungen erhalten (u.a. vom Verband Privater Hochschulen für Innovation, von der FOM Hochschule den Forschungspreis und von der Bundesvereinigung der Deutschen Arbeitgeberverbände).
 
 ## Organisation(en)
-- [[Organisation/Statistical Thinking]
+- [[Organisation/Statistical Thinking]]
 
 ## Projekt-Links
 - https://statistical-thinking.de/ki-enna.html
