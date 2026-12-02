@@ -13,7 +13,7 @@
         "Searchable overview of different types and fields of application of public-interest data projects, compiled from various sources and our own research."@en ;
     dct:language <http://publications.europa.eu/resource/authority/language/DEU> ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dct:modified "2026-12-01"^^xsd:date ;
+    dct:modified "2026-12-02"^^xsd:date ;
     dct:publisher <https://civic-data.de/#organization> ;
     dct:rights <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#rights> ;
     dct:title "Datenprojekte-Sammlung"@de,
@@ -41,13 +41,13 @@
 <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#distribution-csv> a dcat:Distribution ;
     dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/EXPERIMENTAL> ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dct:modified "2026-12-01"^^xsd:date ;
+    dct:modified "2026-12-02"^^xsd:date ;
     dct:rights <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#rights> ;
     dct:title "CSV (Semikolon-getrennt)"@de,
         "CSV (semicolon-separated)"@en ;
     adms:status <http://publications.europa.eu/resource/authority/distribution-status/DEVELOP> ;
-    dcat:accessURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/a170a56e11130886876c272f339131fd4eed63ae/data.csv> ;
-    dcat:downloadURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/a170a56e11130886876c272f339131fd4eed63ae/data.csv> ;
+    dcat:accessURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/e96429c4efd4741c66794ce147834fd7b99ddd1c/data.csv> ;
+    dcat:downloadURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/e96429c4efd4741c66794ce147834fd7b99ddd1c/data.csv> ;
     dcat:mediaType <http://www.iana.org/assignments/media-types/text/csv> .
 
 <https://creativecommons.org/licenses/by/4.0/> a dct:LicenseDocument ;
