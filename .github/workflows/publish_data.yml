@@ -35,6 +35,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+          # Full history: the generator pins data.csv to the commit that last
+          # changed it (git log -1 -- data.csv), which a shallow clone cannot see.
+          fetch-depth: 0
           ssh-key: ${{ secrets.PUBLISH_DEPLOY_KEY }}
 
       - name: Set up Python
