@@ -16,7 +16,7 @@ for. Pass the SHA and date of the commit that last changed data.csv:
 import argparse
 
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCAT, DCTERMS, FOAF, OWL, RDF, XSD
+from rdflib.namespace import DCAT, DCTERMS, FOAF, OWL, RDF, SKOS, XSD
 
 REPO_RAW = "https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte"
 DCAT_URL = f"{REPO_RAW}/main/dataset.ttl"  # where catshop fetches this document
@@ -42,6 +42,10 @@ DCATAP = Namespace("http://data.europa.eu/r5r/")
 ADMS = Namespace("http://www.w3.org/ns/adms#")
 EXPERIMENTAL = URIRef("http://publications.europa.eu/resource/authority/planned-availability/EXPERIMENTAL")
 DEVELOP = URIRef("http://publications.europa.eu/resource/authority/distribution-status/DEVELOP")
+CSV_FORMAT = URIRef("http://publications.europa.eu/resource/authority/file-type/CSV")
+IRREGULAR = URIRef("http://publications.europa.eu/resource/authority/frequency/IRREG")
+PUBLIC = URIRef("http://publications.europa.eu/resource/authority/access-right/PUBLIC")
+THEME_SOCI = URIRef("http://publications.europa.eu/resource/authority/data-theme/SOCI")
 
 TITLE = {
     "de": "Datenprojekte-Sammlung",
@@ -111,6 +115,9 @@ def build_graph(sha: str, modified: str) -> Graph:
         g.add((dataset, DCAT.keyword, Literal(text, lang=lang)))
     g.add((dataset, DCAT.landingPage, URIRef(LANDING_PAGE)))
     g.add((dataset, DCATAP.availability, EXPERIMENTAL))
+    g.add((dataset, DCTERMS.accrualPeriodicity, IRREGULAR))
+    g.add((dataset, DCTERMS.accessRights, PUBLIC))
+    g.add((dataset, DCAT.theme, THEME_SOCI))
     g.add((dataset, DCAT.distribution, csv_dist))
 
     g.add((csv_dist, RDF.type, DCAT.Distribution))
@@ -119,6 +126,7 @@ def build_graph(sha: str, modified: str) -> Graph:
     g.add((csv_dist, DCAT.accessURL, csv_url))
     g.add((csv_dist, DCAT.downloadURL, csv_url))
     g.add((csv_dist, DCAT.mediaType, CSV_TYPE))
+    g.add((csv_dist, DCTERMS.format, CSV_FORMAT))
     g.add((csv_dist, DCTERMS.license, LICENSE))
     g.add((csv_dist, DCTERMS.rights, rights))
     g.add((csv_dist, DCTERMS.modified, modified_lit))
@@ -127,7 +135,8 @@ def build_graph(sha: str, modified: str) -> Graph:
 
     # Supporting resources, typed with DCAT-AP classes only.
     g.add((PUBLISHER, RDF.type, FOAF.Agent))
-    g.add((PUBLISHER, FOAF.name, Literal(PUBLISHER_NAME, lang="de")))
+    # Untagged names, so they merge with the same agent from other sources.
+    g.add((PUBLISHER, FOAF.name, Literal(PUBLISHER_NAME)))
     g.add((PUBLISHER, OWL.sameAs, PUBLISHER_SAME_AS))
     # Repeated from the contact IRI's own vCard: harvesters do not dereference it.
     g.add((CONTACT, RDF.type, VCARD.Kind))
@@ -136,13 +145,19 @@ def build_graph(sha: str, modified: str) -> Graph:
     g.add((CONTACT, VCARD.hasEmail, URIRef("mailto:mail@civic-data.de")))
     g.add((CONTACT, VCARD.hasURL, URIRef("https://civic-data.de/kontakt/")))
     g.add((CREATOR, RDF.type, FOAF.Agent))
-    g.add((CREATOR, FOAF.name, Literal(CREATOR_NAME, lang="de")))
+    g.add((CREATOR, FOAF.name, Literal(CREATOR_NAME)))
     g.add((LICENSE, RDF.type, DCTERMS.LicenseDocument))
     g.add((LICENSE, DCTERMS.title, Literal(LICENSE_LABEL)))
     g.add((rights, RDF.type, DCTERMS.RightsStatement))
     for lang, text in RIGHTS.items():
         g.add((rights, DCTERMS.description, Literal(text, lang=lang)))
     g.add((CSV_TYPE, RDF.type, DCTERMS.MediaType))
+    g.add((CSV_FORMAT, RDF.type, DCTERMS.MediaTypeOrExtent))
+    g.add((IRREGULAR, RDF.type, DCTERMS.Frequency))
+    g.add((PUBLIC, RDF.type, DCTERMS.RightsStatement))
+    g.add((THEME_SOCI, RDF.type, SKOS.Concept))
+    g.add((THEME_SOCI, SKOS.prefLabel, Literal("Bevölkerung und Gesellschaft", lang="de")))
+    g.add((THEME_SOCI, SKOS.prefLabel, Literal("Population and society", lang="en")))
     g.add((LANG.DEU, RDF.type, DCTERMS.LinguisticSystem))
 
     return g
