@@ -35,6 +35,9 @@ LICENSE = URIRef("https://creativecommons.org/licenses/by/4.0/")
 LICENSE_LABEL = "CC BY 4.0"
 CSV_TYPE = URIRef("http://www.iana.org/assignments/media-types/text/csv")
 LANG = Namespace("http://publications.europa.eu/resource/authority/language/")
+VCARD = Namespace("http://www.w3.org/2006/vcard/ns#")
+# The Civic Data Lab's shared contact point, the same IRI in every CDL dataset.
+CONTACT = URIRef("https://civic-data.de/id/contact")
 DCATAP = Namespace("http://data.europa.eu/r5r/")
 ADMS = Namespace("http://www.w3.org/ns/adms#")
 EXPERIMENTAL = URIRef("http://publications.europa.eu/resource/authority/planned-availability/EXPERIMENTAL")
@@ -82,6 +85,7 @@ def build_graph(sha: str, modified: str) -> Graph:
     g.bind("dcat", DCAT)
     g.bind("dct", DCTERMS)
     g.bind("foaf", FOAF)
+    g.bind("vcard", VCARD)
     g.bind("dcatap", DCATAP)
     g.bind("adms", ADMS)
 
@@ -97,6 +101,7 @@ def build_graph(sha: str, modified: str) -> Graph:
     for lang, text in DESCRIPTION.items():
         g.add((dataset, DCTERMS.description, Literal(text, lang=lang)))
     g.add((dataset, DCTERMS.publisher, PUBLISHER))
+    g.add((dataset, DCAT.contactPoint, CONTACT))
     g.add((dataset, DCTERMS.creator, CREATOR))
     g.add((dataset, DCTERMS.license, LICENSE))
     g.add((dataset, DCTERMS.rights, rights))
@@ -124,6 +129,12 @@ def build_graph(sha: str, modified: str) -> Graph:
     g.add((PUBLISHER, RDF.type, FOAF.Agent))
     g.add((PUBLISHER, FOAF.name, Literal(PUBLISHER_NAME, lang="de")))
     g.add((PUBLISHER, OWL.sameAs, PUBLISHER_SAME_AS))
+    # Repeated from the contact IRI's own vCard: harvesters do not dereference it.
+    g.add((CONTACT, RDF.type, VCARD.Kind))
+    g.add((CONTACT, RDF.type, VCARD.Organization))
+    g.add((CONTACT, VCARD.fn, Literal("Civic Data Lab", lang="de")))
+    g.add((CONTACT, VCARD.hasEmail, URIRef("mailto:mail@civic-data.de")))
+    g.add((CONTACT, VCARD.hasURL, URIRef("https://civic-data.de/kontakt/")))
     g.add((CREATOR, RDF.type, FOAF.Agent))
     g.add((CREATOR, FOAF.name, Literal(CREATOR_NAME, lang="de")))
     g.add((LICENSE, RDF.type, DCTERMS.LicenseDocument))
