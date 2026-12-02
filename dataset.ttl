@@ -4,6 +4,7 @@
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#dataset> a dcat:Dataset ;
@@ -18,6 +19,7 @@
     dct:rights <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#rights> ;
     dct:title "Datenprojekte-Sammlung"@de,
         "Collection of data projects"@en ;
+    dcat:contactPoint <https://civic-data.de/id/contact> ;
     dcat:distribution <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#distribution-csv> ;
     dcat:keyword "Datenprojekte"@de,
         "Gemeinwohl"@de,
@@ -38,6 +40,12 @@
     owl:sameAs <http://www.wikidata.org/entity/Q136186131> ;
     foaf:name "Civic Data Lab"@de .
 
+<https://civic-data.de/id/contact> a vcard:Kind,
+        vcard:Organization ;
+    vcard:fn "Civic Data Lab"@de ;
+    vcard:hasEmail <mailto:mail@civic-data.de> ;
+    vcard:hasURL <https://civic-data.de/kontakt/> .
+
 <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#distribution-csv> a dcat:Distribution ;
     dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/EXPERIMENTAL> ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
@@ -46,8 +54,8 @@
     dct:title "CSV (Semikolon-getrennt)"@de,
         "CSV (semicolon-separated)"@en ;
     adms:status <http://publications.europa.eu/resource/authority/distribution-status/DEVELOP> ;
-    dcat:accessURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/e96429c4efd4741c66794ce147834fd7b99ddd1c/data.csv> ;
-    dcat:downloadURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/e96429c4efd4741c66794ce147834fd7b99ddd1c/data.csv> ;
+    dcat:accessURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/f3bd46c9d619befc13036c18d08deb8b8204d596/data.csv> ;
+    dcat:downloadURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/f3bd46c9d619befc13036c18d08deb8b8204d596/data.csv> ;
     dcat:mediaType <http://www.iana.org/assignments/media-types/text/csv> .
 
 <https://creativecommons.org/licenses/by/4.0/> a dct:LicenseDocument ;
