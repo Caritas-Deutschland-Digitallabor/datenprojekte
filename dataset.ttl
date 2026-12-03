@@ -37,8 +37,6 @@
 
 <http://publications.europa.eu/resource/authority/access-right/PUBLIC> a dct:RightsStatement .
 
-<http://publications.europa.eu/resource/authority/country/DEU> a dct:Location .
-
 <http://publications.europa.eu/resource/authority/data-theme/SOCI> a skos:Concept ;
     skos:prefLabel "Bevölkerung und Gesellschaft"@de,
         "Population and society"@en .
@@ -48,8 +46,6 @@
 <http://publications.europa.eu/resource/authority/frequency/IRREG> a dct:Frequency .
 
 <http://publications.europa.eu/resource/authority/language/DEU> a dct:LinguisticSystem .
-
-<http://purl.org/adms/licencetype/Attribution> a skos:Concept .
 
 <http://www.iana.org/assignments/media-types/text/csv> a dct:MediaType .
 
@@ -84,9 +80,8 @@
     dcat:mediaType <http://www.iana.org/assignments/media-types/text/csv> .
 
 <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#temporal> a dct:PeriodOfTime ;
+    dcat:endDate "2026-12-02"^^xsd:date ;
     dcat:startDate "2025-09-18"^^xsd:date .
-
-<http://purl.org/adms/publishertype/NonProfitOrganisation> a skos:Concept .
 
 <https://creativecommons.org/licenses/by/4.0/> a dct:LicenseDocument ;
     dct:title "CC BY 4.0" ;
