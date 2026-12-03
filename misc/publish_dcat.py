@@ -11,9 +11,15 @@ stable: it keeps pointing at exactly the version this description was built
 for. Pass the SHA and date of the commit that last changed data.csv:
 
     python misc/publish_dcat.py --sha <commit> --modified <YYYY-MM-DD>
+
+The temporal coverage starts on the date data.csv was first published, read
+from git history (the workflow checks out the full history). The projects carry
+no start or end dates, and the collection keeps growing with the monthly
+scrape, so the period has no end.
 """
 
 import argparse
+import subprocess
 
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCAT, DCTERMS, FOAF, OWL, RDF, SKOS, XSD
@@ -46,6 +52,14 @@ CSV_FORMAT = URIRef("http://publications.europa.eu/resource/authority/file-type/
 IRREGULAR = URIRef("http://publications.europa.eu/resource/authority/frequency/IRREG")
 PUBLIC = URIRef("http://publications.europa.eu/resource/authority/access-right/PUBLIC")
 THEME_SOCI = URIRef("http://publications.europa.eu/resource/authority/data-theme/SOCI")
+GERMANY = URIRef("http://publications.europa.eu/resource/authority/country/DEU")
+NON_PROFIT = URIRef("http://purl.org/adms/publishertype/NonProfitOrganisation")
+ATTRIBUTION = URIRef("http://purl.org/adms/licencetype/Attribution")
+
+CSV_DESCRIPTION = {
+    "de": "Semikolon-getrennte CSV-Datei mit einer Zeile pro Datenprojekt.",
+    "en": "Semicolon-separated CSV file with one row per data project.",
+}
 
 TITLE = {
     "de": "Datenprojekte-Sammlung",
@@ -84,7 +98,18 @@ KEYWORDS = [
 ]
 
 
-def build_graph(sha: str, modified: str) -> Graph:
+def first_published(path: str = "data.csv") -> str:
+    """Date (YYYY-MM-DD) of the commit that first added ``path``."""
+    out = subprocess.run(
+        ["git", "log", "--diff-filter=A", "--reverse", "--format=%cs", "--", path],
+        capture_output=True, text=True, check=True,
+    ).stdout.split()
+    if not out:
+        raise SystemExit(f"{path} has no commit in git history (shallow clone?)")
+    return out[0]
+
+
+def build_graph(sha: str, modified: str, temporal_start: str) -> Graph:
     g = Graph()
     g.bind("dcat", DCAT)
     g.bind("dct", DCTERMS)
@@ -96,6 +121,7 @@ def build_graph(sha: str, modified: str) -> Graph:
     dataset = URIRef(f"{DCAT_URL}#dataset")
     csv_dist = URIRef(f"{DCAT_URL}#distribution-csv")
     rights = URIRef(f"{DCAT_URL}#rights")
+    temporal = URIRef(f"{DCAT_URL}#temporal")
     csv_url = URIRef(f"{REPO_RAW}/{sha}/data.csv")
     modified_lit = Literal(modified, datatype=XSD.date)
 
@@ -118,11 +144,15 @@ def build_graph(sha: str, modified: str) -> Graph:
     g.add((dataset, DCTERMS.accrualPeriodicity, IRREGULAR))
     g.add((dataset, DCTERMS.accessRights, PUBLIC))
     g.add((dataset, DCAT.theme, THEME_SOCI))
+    g.add((dataset, DCTERMS.spatial, GERMANY))
+    g.add((dataset, DCTERMS.temporal, temporal))
     g.add((dataset, DCAT.distribution, csv_dist))
 
     g.add((csv_dist, RDF.type, DCAT.Distribution))
     g.add((csv_dist, DCTERMS.title, Literal("CSV (Semikolon-getrennt)", lang="de")))
     g.add((csv_dist, DCTERMS.title, Literal("CSV (semicolon-separated)", lang="en")))
+    for lang, text in CSV_DESCRIPTION.items():
+        g.add((csv_dist, DCTERMS.description, Literal(text, lang=lang)))
     g.add((csv_dist, DCAT.accessURL, csv_url))
     g.add((csv_dist, DCAT.downloadURL, csv_url))
     g.add((csv_dist, DCAT.mediaType, CSV_TYPE))
@@ -138,6 +168,7 @@ def build_graph(sha: str, modified: str) -> Graph:
     # Untagged names, so they merge with the same agent from other sources.
     g.add((PUBLISHER, FOAF.name, Literal(PUBLISHER_NAME)))
     g.add((PUBLISHER, OWL.sameAs, PUBLISHER_SAME_AS))
+    g.add((PUBLISHER, DCTERMS.type, NON_PROFIT))
     # Repeated from the contact IRI's own vCard: harvesters do not dereference it.
     g.add((CONTACT, RDF.type, VCARD.Kind))
     g.add((CONTACT, RDF.type, VCARD.Organization))
@@ -146,8 +177,15 @@ def build_graph(sha: str, modified: str) -> Graph:
     g.add((CONTACT, VCARD.hasURL, URIRef("https://civic-data.de/kontakt/")))
     g.add((CREATOR, RDF.type, FOAF.Agent))
     g.add((CREATOR, FOAF.name, Literal(CREATOR_NAME)))
+    g.add((CREATOR, DCTERMS.type, NON_PROFIT))
+    g.add((NON_PROFIT, RDF.type, SKOS.Concept))
     g.add((LICENSE, RDF.type, DCTERMS.LicenseDocument))
     g.add((LICENSE, DCTERMS.title, Literal(LICENSE_LABEL)))
+    g.add((LICENSE, DCTERMS.type, ATTRIBUTION))
+    g.add((ATTRIBUTION, RDF.type, SKOS.Concept))
+    g.add((GERMANY, RDF.type, DCTERMS.Location))
+    g.add((temporal, RDF.type, DCTERMS.PeriodOfTime))
+    g.add((temporal, DCAT.startDate, Literal(temporal_start, datatype=XSD.date)))
     g.add((rights, RDF.type, DCTERMS.RightsStatement))
     for lang, text in RIGHTS.items():
         g.add((rights, DCTERMS.description, Literal(text, lang=lang)))
@@ -170,7 +208,7 @@ def main():
     parser.add_argument("--output", default="dataset.ttl")
     args = parser.parse_args()
 
-    build_graph(args.sha, args.modified).serialize(args.output, format="turtle")
+    build_graph(args.sha, args.modified, first_published()).serialize(args.output, format="turtle")
     print(f"Wrote {args.output} (data.csv @ {args.sha[:7]}, modified {args.modified})")
 
 
