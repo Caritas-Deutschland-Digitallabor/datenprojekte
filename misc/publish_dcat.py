@@ -16,7 +16,11 @@ The temporal coverage starts on the date the first project note was added to
 the vault (Vault/Projekt), read from git history (the workflow checks out the
 full history): that is when the collection began; data.csv is a later export. The projects carry
 no start or end dates, and the collection keeps growing with the monthly
-scrape, so the period has no end.
+scrape, so the period ends at the last change to data.csv (--modified).
+
+The ADMS type IRIs and the country are not given an rdf:type: typed as
+skos:Concept or dct:Location they would need a skos:prefLabel or a bbox and
+centroid to pass DCAT-AP validation.
 """
 
 import argparse
@@ -179,14 +183,12 @@ def build_graph(sha: str, modified: str, temporal_start: str) -> Graph:
     g.add((CREATOR, RDF.type, FOAF.Agent))
     g.add((CREATOR, FOAF.name, Literal(CREATOR_NAME)))
     g.add((CREATOR, DCTERMS.type, NON_PROFIT))
-    g.add((NON_PROFIT, RDF.type, SKOS.Concept))
     g.add((LICENSE, RDF.type, DCTERMS.LicenseDocument))
     g.add((LICENSE, DCTERMS.title, Literal(LICENSE_LABEL)))
     g.add((LICENSE, DCTERMS.type, ATTRIBUTION))
-    g.add((ATTRIBUTION, RDF.type, SKOS.Concept))
-    g.add((GERMANY, RDF.type, DCTERMS.Location))
     g.add((temporal, RDF.type, DCTERMS.PeriodOfTime))
     g.add((temporal, DCAT.startDate, Literal(temporal_start, datatype=XSD.date)))
+    g.add((temporal, DCAT.endDate, modified_lit))
     g.add((rights, RDF.type, DCTERMS.RightsStatement))
     for lang, text in RIGHTS.items():
         g.add((rights, DCTERMS.description, Literal(text, lang=lang)))
