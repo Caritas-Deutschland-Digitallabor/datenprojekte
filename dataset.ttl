@@ -84,7 +84,7 @@
     dcat:mediaType <http://www.iana.org/assignments/media-types/text/csv> .
 
 <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#temporal> a dct:PeriodOfTime ;
-    dcat:startDate "2026-07-20"^^xsd:date .
+    dcat:startDate "2025-09-18"^^xsd:date .
 
 <http://purl.org/adms/publishertype/NonProfitOrganisation> a skos:Concept .
 
