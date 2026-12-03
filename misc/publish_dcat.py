@@ -12,8 +12,9 @@ for. Pass the SHA and date of the commit that last changed data.csv:
 
     python misc/publish_dcat.py --sha <commit> --modified <YYYY-MM-DD>
 
-The temporal coverage starts on the date data.csv was first published, read
-from git history (the workflow checks out the full history). The projects carry
+The temporal coverage starts on the date the first project note was added to
+the vault (Vault/Projekt), read from git history (the workflow checks out the
+full history): that is when the collection began; data.csv is a later export. The projects carry
 no start or end dates, and the collection keeps growing with the monthly
 scrape, so the period has no end.
 """
@@ -98,8 +99,8 @@ KEYWORDS = [
 ]
 
 
-def first_published(path: str = "data.csv") -> str:
-    """Date (YYYY-MM-DD) of the commit that first added ``path``."""
+def first_published(path: str = "Vault/Projekt") -> str:
+    """Date (YYYY-MM-DD) of the first commit that added a file under ``path``."""
     out = subprocess.run(
         ["git", "log", "--diff-filter=A", "--reverse", "--format=%cs", "--", path],
         capture_output=True, text=True, check=True,
