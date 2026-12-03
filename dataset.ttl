@@ -20,6 +20,8 @@
     dct:modified "2026-12-02"^^xsd:date ;
     dct:publisher <https://civic-data.de/#organization> ;
     dct:rights <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#rights> ;
+    dct:spatial <http://publications.europa.eu/resource/authority/country/DEU> ;
+    dct:temporal <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#temporal> ;
     dct:title "Datenprojekte-Sammlung"@de,
         "Collection of data projects"@en ;
     dcat:contactPoint <https://civic-data.de/id/contact> ;
@@ -35,6 +37,8 @@
 
 <http://publications.europa.eu/resource/authority/access-right/PUBLIC> a dct:RightsStatement .
 
+<http://publications.europa.eu/resource/authority/country/DEU> a dct:Location .
+
 <http://publications.europa.eu/resource/authority/data-theme/SOCI> a skos:Concept ;
     skos:prefLabel "Bevölkerung und Gesellschaft"@de,
         "Population and society"@en .
@@ -45,12 +49,16 @@
 
 <http://publications.europa.eu/resource/authority/language/DEU> a dct:LinguisticSystem .
 
+<http://purl.org/adms/licencetype/Attribution> a skos:Concept .
+
 <http://www.iana.org/assignments/media-types/text/csv> a dct:MediaType .
 
 <http://www.wikidata.org/entity/Q29508174> a foaf:Agent ;
+    dct:type <http://purl.org/adms/publishertype/NonProfitOrganisation> ;
     foaf:name "Deutscher Caritasverband e.V." .
 
 <https://civic-data.de/#organization> a foaf:Agent ;
+    dct:type <http://purl.org/adms/publishertype/NonProfitOrganisation> ;
     owl:sameAs <http://www.wikidata.org/entity/Q136186131> ;
     foaf:name "Civic Data Lab" .
 
@@ -62,6 +70,8 @@
 
 <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#distribution-csv> a dcat:Distribution ;
     dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/EXPERIMENTAL> ;
+    dct:description "Semikolon-getrennte CSV-Datei mit einer Zeile pro Datenprojekt."@de,
+        "Semicolon-separated CSV file with one row per data project."@en ;
     dct:format <http://publications.europa.eu/resource/authority/file-type/CSV> ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:modified "2026-12-02"^^xsd:date ;
@@ -73,8 +83,14 @@
     dcat:downloadURL <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/e96429c4efd4741c66794ce147834fd7b99ddd1c/data.csv> ;
     dcat:mediaType <http://www.iana.org/assignments/media-types/text/csv> .
 
+<https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#temporal> a dct:PeriodOfTime ;
+    dcat:startDate "2026-07-20"^^xsd:date .
+
+<http://purl.org/adms/publishertype/NonProfitOrganisation> a skos:Concept .
+
 <https://creativecommons.org/licenses/by/4.0/> a dct:LicenseDocument ;
-    dct:title "CC BY 4.0" .
+    dct:title "CC BY 4.0" ;
+    dct:type <http://purl.org/adms/licencetype/Attribution> .
 
 <https://raw.githubusercontent.com/Caritas-Deutschland-Digitallabor/datenprojekte/main/dataset.ttl#rights> a dct:RightsStatement ;
     dct:description "Die Zusammenstellung steht unter CC BY 4.0. Einzelne Projekte stehen aufgrund der Anforderungen ihrer Quelle unter CC BY-NC-ND 4.0; die Lizenz jedes Projekts steht in der Spalte 'lizenz'."@de,
